@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- TemplateBeginEditable name="doctitle" -->
+    <title>ELYSKIN | All Products</title>
+    <!-- TemplateEndEditable -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --soft-pink: #fff0f3;
+            --border-color: #eeeeee;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+
+        /* Navigation - Minimalist Style */
+        nav {
+            padding: 20px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; cursor: pointer; text-decoration: none; color: black; font-style: italic; font-weight: bold; }
+        .nav-right { display: flex; gap: 25px; align-items: center; }
+        .nav-right a { text-decoration: none; color: black; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Collection Header */
+        .header-section { padding: 60px 4% 30px; }
+        .header-section h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; margin-bottom: 10px; }
+        .filter-bar { border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 15px 4%; display: flex; gap: 40px; font-size: 12px; text-transform: uppercase; }
+
+        /* Product Grid - Noreplacementsfound Style */
+        .collection-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-item {
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            position: relative;
+            transition: 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        /* Image Swap Effect */
+        .image-container { position: relative; width: 100%; aspect-ratio: 3/4; overflow: hidden; margin-bottom: 15px; }
+        .image-container img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease-in-out; }
+        .img-hover { opacity: 0; }
+        .product-item:hover .img-hover { opacity: 1; }
+        .product-item:hover .img-main { opacity: 0; }
+
+        .product-info { display: flex; justify-content: space-between; font-size: 14px; margin-top: 10px; }
+        .product-name { font-weight: 400; text-transform: uppercase; letter-spacing: 0.5px; }
+        .price { color: #666; }
+
+        /* Quick Add Button */
+        .quick-add {
+            position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);
+            background: black; color: white; padding: 10px 25px; font-size: 11px;
+            opacity: 0; transition: 0.3s; border: none; cursor: pointer; text-transform: uppercase;
+        }
+        .product-item:hover .quick-add { opacity: 1; bottom: 100px; }
+
+        /* ID Section & Digital Marketing Sidebar */
+        .dual-section { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; padding: 80px 4%; background: var(--soft-pink); }
+        .id-card-wrap { background: white; padding: 40px; border: 1px solid #000; display: flex; gap: 30px; align-items: center; }
+        .id-avatar { width: 150px; height: 150px; border: 1px solid #000; object-fit: cover; }
+        
+        .recruitment-box { border: 1px solid #000; padding: 40px; }
+        .btn-black { background: black; color: white; padding: 15px 30px; border: none; cursor: pointer; margin-top: 20px; width: 100%; text-transform: uppercase; }
+
+        /* Payment Section */
+        .checkout-area { max-width: 500px; margin: 100px auto; padding: 40px; border: 1px solid #000; text-align: center; }
+        .payment-icons { display: flex; justify-content: center; gap: 30px; margin: 30px 0; font-size: 24px; }
+
+        @media (max-width: 1024px) { .collection-grid { grid-template-columns: repeat(2, 1fr); } .dual-section { grid-template-columns: 1fr; } }
+    </style>
+<!-- TemplateBeginEditable name="head" -->
+<!-- TemplateEndEditable -->
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo" onclick="location.reload()">ELYSKIN</a>
+        <div class="nav-links" style="display: flex; gap: 30px;">
+            <a href="#" onclick="showSection('collection')">All Products</a>
+            <a href="#" onclick="showSection('recruitment')">Careers</a>
+            <a href="#" onclick="showSection('profile')">My Profile</a>
+        </div>
+        <div class="nav-right">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#" onclick="showSection('checkout')">Cart (<span id="count">0</span>)</a>
+        </div>
+    </nav>
+
+    <main id="collection">
+        <div class="header-section">
+            <h2>Our Essentials</h2>
+            <p style="font-size: 13px; color: #888;">Carefully curated for the modern aesthetic.</p>
+        </div>
+        
+        <div class="filter-bar">
+            <span>Availability <i class="fas fa-chevron-down"></i></span>
+            <span>Price <i class="fas fa-chevron-down"></i></span>
+            <span style="margin-left: auto;">8 Products</span>
+        </div>
+
+        <div class="collection-grid">
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=800" class="img-main">
+                    <img src="https://images.unsplash.com/photo-1556228722-dca939e7717d?q=80&w=800" class="img-hover">
+                    <button class="quick-add" onclick="add()">Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <span class="product-name">Golden Glow Serum</span>
+                    <span class="price">$42.00</span>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=800" class="img-main">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc4033c8?q=80&w=800" class="img-hover">
+                    <button class="quick-add" onclick="add()">Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <span class="product-name">Matte Silk Lipstick</span>
+                    <span class="price">$28.00</span>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=800" class="img-main">
+                    <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=800" class="img-hover">
+                    <button class="quick-add" onclick="add()">Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <span class="product-name">Rose Hydration Balm</span>
+                    <span class="price">$35.00</span>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800" class="img-main">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800" class="img-hover">
+                    <button class="quick-add" onclick="add()">Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <span class="product-name">Velvet Night Cream</span>
+                    <span class="price">$55.00</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="profile" style="display:none;">
+        <div class="dual-section">
+            <div class="id-card-wrap">
+                <img src="https://i.pravatar.cc/150?u=elyskin" class="id-avatar">
+                <div>
+                    <h1 style="font-family: 'Playfair Display';">Angelina J.</h1>
+                    <p style="text-transform: uppercase; font-size: 12px; margin: 10px 0;">ID: ES-2026-90412</p>
+                    <p style="color: #888;">Elite Tier Member</p>
+                </div>
+            </div>
+
+            <div id="recruitment" class="recruitment-box">
+                <h3 style="font-family: 'Playfair Display';">Join the Team</h3>
+                <p style="font-size: 14px; margin-top: 15px;">We are looking for creative <strong>Digital Marketers</strong> to join our 2026 expansion. Apply to be part of the future of beauty.</p>
+                <button class="btn-black">Apply for Marketing Role</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="checkout" style="display:none;">
+        <div class="checkout-area">
+            <h2 style="font-family: 'Playfair Display';">Complete Order</h2>
+            <p style="margin: 20px 0; font-size: 14px;">Total Amount: <span id="total-price">$0.00</span></p>
+            
+            <div class="payment-icons">
+                <div title="AYA Pay"><i class="fas fa-university"></i><br><small style="font-size:10px;">AYA</small></div>
+                <div title="KBZ Pay"><i class="fas fa-wallet"></i><br><small style="font-size:10px;">KBZ</small></div>
+                <div title="Wave Pay"><i class="fas fa-mobile-alt"></i><br><small style="font-size:10px;">WAVE</small></div>
+            </div>
+
+            <p style="font-size: 12px; color: #888; margin-bottom: 20px;">
+                *An automated confirmation email will be sent immediately upon payment.
+            </p>
+            <button class="btn-black" onclick="finish()">Confirm Purchase</button>
+            
+            <div style="margin-top: 50px; border-top: 1px solid #000; padding-top: 20px; font-size: 13px;">
+                <p>CONTACT: support@elyskin.com</p>
+                <p>PHONE: +95 9 777 888 999</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let cartItems = 0;
+        
+        function add() {
+            cartItems++;
+            document.getElementById('count').innerText = cartItems;
+            document.getElementById('total-price').innerText = "$" + (cartItems * 35) + ".00";
+            alert("Product added to bag. 🖤");
+        }
+
+        function showSection(id) {
+            document.getElementById('collection').style.display = 'none';
+            document.getElementById('profile').style.display = 'none';
+            document.getElementById('checkout').style.display = 'none';
+            
+            if(id === 'profile' || id === 'recruitment') {
+                document.getElementById('profile').style.display = 'block';
+            } else {
+                document.getElementById(id).style.display = 'block';
+            }
+        }
+
+        function finish() {
+            if(cartItems === 0) return alert("Bag is empty");
+            alert("Order Placed! Please check your email for tracking info. Our digital marketing team will also reach out for member benefits.");
+            location.reload();
+        }
+    </script>
+</body>
+</html>
